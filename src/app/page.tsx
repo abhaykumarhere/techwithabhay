@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Award } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { header } from "@/assets";
@@ -32,9 +32,9 @@ import { cn } from "@/lib/utils";
 const credentials: {
 	name: string;
 	organization: string;
-	detail: string;
 	status: string;
-	image: StaticImageData | null;
+	image: StaticImageData;
+	imageSize?: "large";
 	cardStyle: string;
 	accentStyle: string;
 	statusStyle: string;
@@ -42,7 +42,6 @@ const credentials: {
 	{
 		name: "AWS Community Builder",
 		organization: "Amazon Web Services",
-		detail: "AWS · DevOps · Containers",
 		status: "Working toward",
 		image: awsCommunityBuilderBadge,
 		cardStyle: "border-amber-400/20 bg-amber-950/30",
@@ -52,7 +51,6 @@ const credentials: {
 	{
 		name: "CNCF Ambassador",
 		organization: "Cloud Native Computing Foundation",
-		detail: "Kubernetes · Open Source · Platform Engineering",
 		status: "2024–2026 H1",
 		image: cncfAmbassadorBadge,
 		cardStyle: "border-blue-400/20 bg-blue-950/40",
@@ -62,7 +60,6 @@ const credentials: {
 	{
 		name: "Docker Captain",
 		organization: "Docker",
-		detail: "Docker · Containerization · DevOps",
 		status: "Community recognition",
 		image: dockerCaptainBadge,
 		cardStyle: "border-cyan-400/20 bg-cyan-950/30",
@@ -72,7 +69,6 @@ const credentials: {
 	{
 		name: "HashiCorp Ambassador",
 		organization: "HashiCorp, an IBM company",
-		detail: "Terraform · Vault · Infrastructure as Code",
 		status: "2025",
 		image: hashicorpAmbassadorBadge,
 		cardStyle: "border-violet-400/20 bg-violet-950/30",
@@ -82,7 +78,6 @@ const credentials: {
 	{
 		name: "Grafana Champion",
 		organization: "Grafana Labs",
-		detail: "Monitoring · Metrics · Logs · Tracing",
 		status: "Champion",
 		image: grafanaChampionBadge,
 		cardStyle: "border-orange-400/20 bg-orange-950/30",
@@ -92,22 +87,12 @@ const credentials: {
 	{
 		name: "GitHub Star",
 		organization: "GitHub",
-		detail: "Open-source community recognition",
 		status: "Recognition",
 		image: githubStarBadge,
+		imageSize: "large",
 		cardStyle: "border-gray-900/20 bg-gray-900/40",
 		accentStyle: "text-gray-200",
 		statusStyle: "text-gray-400",
-	},
-	{
-		name: "Certified Product Marketer",
-		organization: "Pragmatic Institute",
-		detail: "Product marketing",
-		status: "Certified",
-		image: null,
-		cardStyle: "border-orange-400/20 bg-orange-950/40",
-		accentStyle: "text-orange-300",
-		statusStyle: "text-orange-400",
 	},
 ];
 
@@ -194,27 +179,27 @@ export default function Home() {
 								>
 									<div
 										className={cn(
-											"relative h-16 w-16 shrink-0 overflow-hidden rounded-lg md:h-[72px] md:w-[72px]",
-											credential.image
-												? "bg-white"
-												: "bg-gray-200",
+											"relative shrink-0 overflow-hidden rounded-lg bg-white",
+											credential.imageSize === "large"
+												? "h-20 w-20 md:h-24 md:w-24"
+												: "h-16 w-16 md:h-[72px] md:w-[72px]",
 										)}
 									>
-										{credential.image ? (
-											<Image
-												src={credential.image}
-												alt=""
-												fill
-												sizes="72px"
-												className="object-contain p-1"
-											/>
-										) : (
-											<Award
-												aria-hidden="true"
-												className="absolute inset-0 m-auto h-8 w-8 text-emerald-700"
-												strokeWidth={1.8}
-											/>
-										)}
+										<Image
+											src={credential.image}
+											alt=""
+											fill
+											sizes={
+												credential.imageSize === "large"
+													? "96px"
+													: "72px"
+											}
+											className={
+												credential.imageSize === "large"
+													? "scale-110 object-contain"
+													: "object-contain p-1"
+											}
+										/>
 									</div>
 									<div className="min-w-0">
 										<h3
@@ -227,9 +212,6 @@ export default function Home() {
 										</h3>
 										<p className="text-xs text-gray-400">
 											{credential.organization}
-										</p>
-										<p className="mt-1 text-[10px] leading-snug text-gray-500">
-											{credential.detail}
 										</p>
 										<p
 											className={cn(
