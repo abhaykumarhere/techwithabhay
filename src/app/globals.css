@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@config "../../tailwind.config.ts";
+
+/*
+  Tailwind v4 compatibility: keep v3 defaults for button cursors and
+  placeholder colour so the UI looks the same after the upgrade.
+*/
+@layer base {
+	input::placeholder,
+	textarea::placeholder {
+		color: hsl(var(--gray-400));
+	}
+
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+}
+
+@layer base {
+	:root {
+		--background: 240 5% 10%;
+		/* Use --gray-900 instead
+    --foreground: 222.2 84% 4.9%; */
+
+		--card: 240 5% 13%;
+		--card-foreground: 0 0% 96%;
+
+		--popover: 240 5% 13%;
+		--popover-foreground: 0 0% 96%;
+
+		/* Primary Colors Below */
+		--primary-25: 33 100% 98%;
+		--primary-50: 33 100% 96%;
+		--primary-100: 34 100% 92%;
+		--primary-200: 32 98% 83%;
+		--primary-300: 31 97% 72%;
+		--primary-400: 27 96% 61%;
+		--primary-500: 25 95% 53%;
+		--primary-600: 21 90% 48%;
+		--primary-700: 17 88% 40%;
+		--primary-800: 15 79% 34%;
+		--primary-900: 15 75% 28%;
+		--primary-foreground: 240 5% 10%;
+
+		/* Gray Colors Below */
+		--gray-25: 240 5% 11%;
+		--gray-50: 240 5% 14%;
+		--gray-100: 240 5% 23%;
+		--gray-200: 0 0% 92%;
+		--gray-300: 0 0% 82%;
+		--gray-400: 0 0% 62%;
+		--gray-500: 0 0% 70%;
+		--gray-600: 0 0% 76%;
+		--gray-700: 0 0% 83%;
+		--gray-800: 0 0% 90%;
+		--gray-900: 0 0% 96%;
+
+		--secondary: 240 5% 17%;
+		--secondary-foreground: 0 0% 96%;
+
+		--muted: 240 5% 17%;
+		--muted-foreground: 0 0% 70%;
+
+		--accent: 240 5% 17%;
+		--accent-foreground: 0 0% 96%;
+
+		--destructive: 0 84.2% 60.2%;
+		--destructive-foreground: 210 40% 98%;
+
+		/* Use --gray-100 instead 
+    --border: 214.3 31.8% 91.4%; */
+		--input: 240 5% 23%;
+		/* Use --gray-100 instead
+    --ring: 221.2 83.2% 53.3%; */
+
+		--radius: 0.25rem;
+	}
+
+	.dark {
+		--background: 240 5% 10%;
+		--foreground: 210 40% 98%;
+
+		--card: 240 5% 13%;
+		--card-foreground: 210 40% 98%;
+
+		--popover: 240 5% 13%;
+		--popover-foreground: 210 40% 98%;
+
+		--primary: 217.2 91.2% 59.8%;
+		--primary-foreground: 222.2 47.4% 11.2%;
+
+		--secondary: 217.2 32.6% 17.5%;
+		--secondary-foreground: 210 40% 98%;
+
+		--muted: 217.2 32.6% 17.5%;
+		--muted-foreground: 215 20.2% 65.1%;
+
+		--accent: 217.2 32.6% 17.5%;
+		--accent-foreground: 210 40% 98%;
+
+		--destructive: 0 62.8% 30.6%;
+		--destructive-foreground: 210 40% 98%;
+
+		--border: 217.2 32.6% 17.5%;
+		--input: 217.2 32.6% 17.5%;
+		--ring: 224.3 76.3% 48%;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply bg-background text-foreground;
+		background-color: hsl(var(--background));
+		background-image:
+			radial-gradient(
+				ellipse 70% 55% at 8% 0%,
+				hsl(153 100% 42% / 0.11),
+				transparent 74%
+			),
+			radial-gradient(
+				ellipse 52% 48% at 88% 14%,
+				hsl(214 100% 58% / 0.14),
+				transparent 72%
+			),
+			radial-gradient(
+				ellipse 70% 50% at 54% 100%,
+				hsl(270 82% 60% / 0.07),
+				transparent 72%
+			);
+		background-size: auto;
+		background-attachment: fixed;
+	}
+	::selection {
+		background: hsl(var(--primary-300));
+	}
+}
+
+@layer utilities {
+	@keyframes profile-badge-swing {
+		0%,
+		100% {
+			transform: rotate(-1.5deg);
+		}
+		50% {
+			transform: rotate(1.5deg);
+		}
+	}
+
+	.profile-badge {
+		transform-origin: top center;
+		transition: transform 220ms ease-out;
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.profile-badge:hover {
+			animation: profile-badge-swing 1.4s ease-in-out infinite;
+		}
+	}
+
+	/* Scroll reveal: toggled by the <Reveal> component */
+	.reveal {
+		opacity: 0;
+		transform: translate3d(0, 16px, 0);
+		transition:
+			opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+			transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+		transition-delay: var(--reveal-delay, 0ms);
+	}
+	.reveal[data-visible="true"] {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* Abstract background patterns. Colour comes from the text colour. */
+	.pattern-dots {
+		background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+		background-size: 14px 14px;
+	}
+	.pattern-lines {
+		background-image: repeating-linear-gradient(
+			135deg,
+			currentColor 0,
+			currentColor 1px,
+			transparent 1px,
+			transparent 9px
+		);
+	}
+	.pattern-grid {
+		background-image:
+			linear-gradient(currentColor 1px, transparent 1px),
+			linear-gradient(to right, currentColor 1px, transparent 1px);
+		background-size: 44px 44px;
+	}
+
+	.mask-fade-x {
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			black 10%,
+			black 90%,
+			transparent
+		);
+	}
+}
+
+/* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion overrides must win */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+		scroll-behavior: auto !important;
+	}
+	.reveal {
+		opacity: 1;
+		transform: none;
+	}
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion overrides must win */
+
+.bg-white {
+	background-color: hsl(var(--card));
+}
+
+.bg-gray-50 {
+	background-color: transparent;
+}
+
+.bg-gray-900 {
+	background-color: hsl(240 5% 8%);
+}
+
+nav.sticky {
+	background-color: hsl(var(--background) / 0.55);
+	border-bottom-color: hsl(0 0% 100% / 0.1);
+}
+
+#newsletter {
+	padding-top: 24px;
+}
+
+#newsletter iframe {
+	filter: invert(0.9) hue-rotate(180deg);
+}
+
+main > section:not([aria-label="Highlights"]),
+footer {
+	border-top: 1px solid hsl(0 0% 100% / 0.1);
+}
+
+.border-gray-200,
+.border-gray-300 {
+	border-color: hsl(var(--gray-100));
+}
+
+.bg-primary-500.text-gray-900 {
+	color: hsl(240 5% 10%);
+}
+
+nav a img {
+	filter: invert(1);
+}
+
+:root {
+	--page-frame-width: 1200px;
+}
+
+@media (max-width: 1279px) and (min-width: 1024px) {
+	:root {
+		--page-frame-width: 980px;
+	}
+}
+
+@media (max-width: 1023px) {
+	:root {
+		--page-frame-width: calc(100% - 32px);
+	}
+}
+
+body::before,
+body::after {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	z-index: 60;
+	width: 1px;
+	background: hsl(0 0% 100% / 0.1);
+	content: "";
+	pointer-events: none;
+}
+
+body::before {
+	left: calc((100% - var(--page-frame-width)) / 2);
+}
+
+body::after {
+	right: calc((100% - var(--page-frame-width)) / 2);
+}
