@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { header } from "@/assets";
@@ -36,7 +36,6 @@ const credentials: {
 	image: StaticImageData;
 	cardStyle: string;
 	accentStyle: string;
-	statusStyle: string;
 }[] = [
 	{
 		name: "AWS Community Builder",
@@ -45,7 +44,6 @@ const credentials: {
 		image: awsCommunityBuilderBadge,
 		cardStyle: "border-amber-400/20 bg-amber-950/30",
 		accentStyle: "text-amber-300",
-		statusStyle: "text-amber-400",
 	},
 	{
 		name: "CNCF Ambassador",
@@ -54,7 +52,6 @@ const credentials: {
 		image: cncfAmbassadorBadge,
 		cardStyle: "border-blue-400/20 bg-blue-950/40",
 		accentStyle: "text-sky-300",
-		statusStyle: "text-sky-400",
 	},
 	{
 		name: "Docker Captain",
@@ -63,7 +60,6 @@ const credentials: {
 		image: dockerCaptainBadge,
 		cardStyle: "border-cyan-400/20 bg-cyan-950/30",
 		accentStyle: "text-cyan-300",
-		statusStyle: "text-cyan-400",
 	},
 	{
 		name: "HashiCorp Ambassador",
@@ -72,7 +68,6 @@ const credentials: {
 		image: hashicorpAmbassadorBadge,
 		cardStyle: "border-violet-400/20 bg-violet-950/30",
 		accentStyle: "text-violet-300",
-		statusStyle: "text-violet-400",
 	},
 	{
 		name: "Grafana Champion",
@@ -81,16 +76,14 @@ const credentials: {
 		image: grafanaChampionBadge,
 		cardStyle: "border-orange-400/20 bg-orange-950/30",
 		accentStyle: "text-orange-300",
-		statusStyle: "text-orange-400",
 	},
 	{
 		name: "GitHub Star",
 		organization: "GitHub",
 		status: "Working toward",
 		image: githubStarBadge,
-		cardStyle: "border-gray-900/20 bg-gray-900/40",
+		cardStyle: "border-gray-900/20 bg-black/20",
 		accentStyle: "text-gray-200",
-		statusStyle: "text-gray-400",
 	},
 ];
 
@@ -166,14 +159,14 @@ export default function Home() {
 			>
 				<ViewContainer>
 					<Reveal>
-						<div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+						<div className="grid max-w-[1020px] gap-3 sm:grid-cols-2 xl:grid-cols-3">
 							{credentials.map(credential => (
 								<Link
 									key={credential.name}
 									href="https://www.credly.com/users/abhaykumarhere"
 									target="_blank"
 									rel="noreferrer noopener"
-									className="block rounded-xl transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500"
+									className="group block rounded-xl transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500"
 								>
 									<article
 										className={cn(
@@ -215,11 +208,26 @@ export default function Home() {
 											</p>
 											<p
 												className={cn(
-													"mt-1 font-mono text-[9px] uppercase tracking-[0.14em]",
-													credential.statusStyle,
+													"mt-1 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white transition-colors duration-200",
+													credential.status ===
+														"Verified Credential"
+														? "group-hover:text-green-400 group-focus-visible:text-green-400"
+														: "group-hover:text-orange-400 group-focus-visible:text-orange-400",
 												)}
 											>
 												{credential.status}
+												{credential.status ===
+												"Verified Credential" ? (
+													<Check
+														aria-hidden="true"
+														className="h-3 w-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+													/>
+												) : (
+													<X
+														aria-hidden="true"
+														className="h-3 w-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+													/>
+												)}
 											</p>
 										</div>
 									</article>
