@@ -1,7 +1,6 @@
 import type { FooterLinks, NavLinksType } from "@/types";
 
 export const YOUTUBE_URL = "https://www.youtube.com/@KunalKushwaha";
-export const WEMAKEDEVS_URL = "https://wemakedevs.org";
 export const CONTACT_EMAIL = "abhaykumarhub@gmail.com";
 export const COLLAB_URL = "https://zcal.co/abhaykumarhere/contact";
 

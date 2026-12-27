@@ -244,11 +244,11 @@ nav.sticky {
 }
 
 #newsletter {
-	padding-top: 24px;
+	padding-top: 48px;
 }
 
 #newsletter iframe {
-	filter: invert(0.9) hue-rotate(180deg);
+	filter: invert(0.925) hue-rotate(180deg);
 }
 
 main > section:not([aria-label="Highlights"]),

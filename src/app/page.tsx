@@ -19,13 +19,10 @@ import {
 	HeaderImage,
 	HeaderTitle,
 } from "@/components/Header";
-import Newsletter from "@/components/Newsletter";
 import OrganizationLogos from "@/components/OrganizationLogos";
 import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { ViewContainer } from "@/components/ui/view-container";
-import WeMakeDevs from "@/components/WeMakeDevs";
-import YouTube from "@/components/YouTube";
 import { COLLAB_URL } from "@/constants";
 import { cn } from "@/lib/utils";
 
@@ -104,8 +101,6 @@ export default function Home() {
 						technologies, with hands-on experience in building cloud
 						infrastructure, automating application delivery, and
 						deploying containerized workloads.
-						<br />
-						<br />
 						My work extends into AI Infrastructure and LLMOps,
 						including model serving, GPU-based inference,
 						autoscaling, and intelligent operational automation. I
@@ -239,16 +234,13 @@ export default function Home() {
 						delay={120}
 						className="mt-10 md:mt-14"
 					>
-						<h2 className="mb-6 text-center font-display text-2xl leading-tight font-normal tracking-[-0.01em] text-gray-900 md:mb-8 md:text-3xl">
-							Organisations I’ve worked and collaborated with
+						<h2 className="mb-6 text-center font-mono text-[11px] leading-tight font-normal tracking-[0.16em] text-gray-500 uppercase md:mb-8">
+							ORGANISATIONS I’VE WORKED AND COLLABORATED WITH
 						</h2>
 						<OrganizationLogos />
 					</Reveal>
 				</ViewContainer>
 			</section>
-			<YouTube />
-			<WeMakeDevs />
-			<Newsletter />
 		</main>
 	);
 }

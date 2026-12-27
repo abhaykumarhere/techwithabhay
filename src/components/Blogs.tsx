@@ -11,6 +11,8 @@ import type { GeneralComponent } from "@/types";
 import { Reveal } from "./ui/reveal";
 import { ViewContainer } from "./ui/view-container";
 
+const READ_MORE_BLOG_URL = "https://abhaykumarhere.github.io/read-my-blog/";
+
 const blogPosts = [
 	{
 		title: "Microservices Architecture: A Beginner-Friendly Guide",
@@ -109,7 +111,17 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 								open source, and AI infrastructure.
 							</p>
 						</div>
-						{pathname !== "/blog" && (
+						{pathname === "/blog" ? (
+							<Link
+								href={READ_MORE_BLOG_URL}
+								target="_blank"
+								rel="noreferrer noopener"
+								className="group inline-flex h-9 items-center gap-2 self-start rounded border border-gray-900/20 px-3 font-mono text-xs uppercase tracking-wide text-gray-600 transition-colors duration-200 hover:border-green-500 hover:bg-green-500/10 focus-visible:border-green-500 focus-visible:bg-green-500/10 focus-visible:outline-none"
+							>
+								View all posts
+								<ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+							</Link>
+						) : (
 							<Link
 								href="/blog"
 								className="inline-flex h-9 items-center gap-2 self-start rounded border border-gray-900/20 px-3 font-mono text-xs uppercase tracking-wide text-gray-600 transition-colors hover:border-primary-500 hover:text-gray-900"
@@ -184,7 +196,7 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 									href={post.url}
 									target="_blank"
 									rel="noreferrer noopener"
-									className="flex h-full flex-col overflow-hidden border border-gray-900/20 bg-background transition-transform duration-200 hover:scale-[1.02]"
+									className="flex h-full flex-col overflow-hidden rounded-xl border border-gray-900/20 bg-background transition-transform duration-200 hover:scale-[1.02]"
 								>
 									<div className="relative aspect-[16/9] overflow-hidden bg-gray-100">
 										<Image
@@ -210,7 +222,7 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 												{post.publishedLabel}
 											</time>
 										</div>
-										<h3 className="mt-4 line-clamp-2 font-display text-lg font-medium leading-snug sm:text-xl">
+										<h3 className="mt-4 line-clamp-2 font-sans text-base font-semibold leading-snug sm:text-lg">
 											{post.title}
 										</h3>
 										<p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-500">

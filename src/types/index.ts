@@ -34,8 +34,6 @@ export interface HeaderImageProps extends GeneralComponent {
 	alt: string;
 }
 
-export interface SponsorshipsProps extends GeneralComponent {}
-
 export interface FooterProps extends GeneralComponent {}
 
 type SingleFooterLink = {
@@ -53,13 +51,3 @@ type FooterLinksSection = {
 export type FooterLinks = FooterLinksSection[];
 
 export interface NewsletterProps extends GeneralComponent {}
-
-export type PartnerData = {
-	image: StaticImageData;
-	logo: StaticImageData;
-	name: string;
-	quote: string;
-	author: string;
-	/** The author's title, shown in place of the company name when set. */
-	role?: string;
-};

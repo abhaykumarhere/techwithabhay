@@ -22,16 +22,6 @@ const NAV_ACTIONS = [
 		url: "/talks",
 		external: false,
 	},
-	{
-		name: "SPONSORSHIP",
-		url: "/sponsorship",
-		external: false,
-	},
-	{
-		name: "COLLAB",
-		url: "https://zcal.co/abhaykumarhere/contact",
-		external: true,
-	},
 ] as const;
 
 const ExternalLinkIcon = () => (

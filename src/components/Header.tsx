@@ -14,7 +14,10 @@ import { ViewContainer } from "./ui/view-container";
 const Header = ({ className, children, ...props }: HeaderProps) => {
 	return (
 		<header
-			className={cn(className, "pt-8 pb-12 md:pt-14 md:pb-16 lg:py-20")}
+			className={cn(
+				className,
+				"pt-8 pb-12 md:pt-14 md:pb-16 lg:pt-12 lg:pb-10",
+			)}
 			{...props}
 		>
 			<ViewContainer className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-16 xl:gap-20">
@@ -133,10 +136,7 @@ const HeaderImage = ({
 			<div className="profile-badge overflow-hidden rounded-xl border border-gray-900/20 bg-background shadow-xl">
 				<div className="flex h-10 items-center justify-between gap-2 border-b border-gray-900/15 px-3">
 					<span className="font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-gray-900">
-						ABHAYKUMAR
-					</span>
-					<span className="rounded-sm border border-green-500/40 bg-green-500/10 px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wide text-green-500">
-						Engineer
+						techwithabhay
 					</span>
 					<Code2
 						aria-hidden="true"

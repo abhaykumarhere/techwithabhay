@@ -1,39 +1,49 @@
-import { ArrowUpRight, Cloud, GitBranch, Globe2 } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { header } from "@/assets";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./ui/button";
 import { Reveal } from "./ui/reveal";
-import { SectionLabel } from "./ui/section-label";
 import { ViewContainer } from "./ui/view-container";
 
 const SESSIONIZE_URL = "https://sessionize.com/abhaykumarhere/";
+const CLUSTERVERSE_URL =
+	"https://ocgroups.dev/cncf/group/9qb7ddk/event/g9p7nqs";
+const CLUSTERVERSE_LINKEDIN_URL =
+	"https://www.linkedin.com/posts/abhaykumar-here_cloudnative-kubernetes-devops-ugcPost-7507110833064210432-nNqc/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEa7388Bn9cEdWDMc3dXb1BT2Jn342vBEKk";
+const KUBEASTRA_URL = "https://ocgroups.dev/cncf/group/9qb7ddk/event/22dmkpv";
+const KUBEASTRA_LINKEDIN_URL =
+	"https://www.linkedin.com/posts/abhaykumar-here_kubeastra-cloudnative-cncf-ugcPost-7514851558300397568-0Kn7/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEa7388Bn9cEdWDMc3dXb1BT2Jn342vBEKk";
 
+const clusterVerseTopic = {
+	title: "ClusterVerse – CNCF Kolkata Community Meetup",
+	description:
+		"ClusterVerse is CNCF Kolkata's flagship cloud-native community meetup, bringing together developers, platform engineers, SREs, DevOps practitioners, architects, students, open-source contributors, and technology leaders to explore the ever-evolving cloud-native ecosystem.",
+	event: {
+		location: "Kolkata, WB",
+		name: "Cloud Native Kolkata Community Meetup",
+	},
+	titleHref: CLUSTERVERSE_URL,
+	arrowHref: CLUSTERVERSE_LINKEDIN_URL,
+	arrowLabel: "LinkedIn",
+	date: "SEP 19",
+};
 const talkTopics = [
+	{ ...clusterVerseTopic, id: "clusterverse-event" },
 	{
-		title: "Cloud Native & Platform Engineering",
-		role: "Speaking topic",
+		...clusterVerseTopic,
+		id: "kubeastra-event",
+		title: "KubeAstra – Where the Power of Shakti Meets the Scale of Kubernetes",
 		description:
-			"Practical conversations about containerized workloads, Kubernetes-based systems, and real-world platform engineering challenges.",
-		tags: ["Cloud Native", "Kubernetes", "Platform Engineering"],
-		icon: Cloud,
-	},
-	{
-		title: "DevOps & CI/CD",
-		role: "Speaking topic",
-		description:
-			"Building automated delivery pipelines and taking systems from local development to reliable, production-grade environments.",
-		tags: ["DevOps", "CI/CD", "Automation"],
-		icon: GitBranch,
-	},
-	{
-		title: "Open Source & CNCF",
-		role: "Speaking topic",
-		description:
-			"Sharing perspectives on open-source contribution, the CNCF ecosystem, and building resilient, maintainable infrastructure.",
-		tags: ["Open Source", "CNCF", "Infrastructure"],
-		icon: Globe2,
+			"KubeAstra is a community-driven cloud-native gathering inspired by the spirit, energy, and celebration of Durga Puja—one of the largest cultural festivals in India—and powered by the innovation of the Kubernetes and Cloud Native ecosystem.",
+		event: {
+			location: "Kolkata, WB",
+			name: "Cloud Native Kolkata Community Meetup",
+		},
+		titleHref: KUBEASTRA_URL,
+		arrowHref: KUBEASTRA_LINKEDIN_URL,
+		date: "OCT 10",
 	},
 ];
 
@@ -44,11 +54,8 @@ const TalksTimeline = () => {
 				<Reveal>
 					<div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
 						<div>
-							<SectionLabel index="02" className="text-gray-600">
-								Talks
-							</SectionLabel>
-							<h1 className="mt-4 font-display text-4xl font-normal tracking-tight md:text-5xl">
-								Talks &amp; speaking
+							<h1 className="font-display text-4xl font-normal tracking-tight md:text-5xl">
+								Sessions &amp; Talks
 							</h1>
 							<p className="mt-3 max-w-2xl text-base leading-relaxed text-gray-500">
 								Topics I speak about across cloud native,
@@ -59,70 +66,101 @@ const TalksTimeline = () => {
 							href={SESSIONIZE_URL}
 							target="_blank"
 							rel="noreferrer noopener"
-							className="inline-flex h-9 items-center gap-2 self-start rounded border border-gray-900/20 px-3 font-mono text-xs uppercase tracking-wide text-gray-600 transition-colors hover:border-primary-500 hover:text-gray-900"
+							className="group inline-flex h-9 items-center gap-2 self-start rounded border border-gray-900/20 px-3 font-mono text-xs uppercase tracking-wide text-gray-600 transition-colors duration-200 hover:border-green-500 hover:bg-green-500/10 focus-visible:border-green-500 focus-visible:bg-green-500/10 focus-visible:outline-none"
 						>
-							Sessionize profile
-							<ArrowUpRight className="h-3.5 w-3.5" />
+							View all talks
+							<ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 						</Link>
 					</div>
 
-					<div className="relative mt-8 space-y-4">
-						<div
-							aria-hidden="true"
-							className="absolute bottom-8 left-5 top-8 w-px bg-primary-500/30"
-						/>
-						{talkTopics.map((topic, index) => {
-							const Icon = topic.icon;
-
-							return (
-								<div
-									key={topic.title}
-									className="relative pl-14 sm:pl-16"
-								>
-									<div className="absolute left-0 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-gray-900/10 bg-background text-primary-500 shadow-sm">
-										<Icon className="h-5 w-5" />
-									</div>
-									<Reveal
-										delay={index * 80}
-										className="rounded-lg border border-gray-900/15 bg-white p-5 transition-colors hover:border-primary-500/40 sm:p-6"
+					<div className="mt-8">
+						<div className="relative space-y-3">
+							<div
+								aria-hidden="true"
+								className="absolute bottom-8 left-5 top-8 w-px bg-primary-500/30"
+							/>
+							{talkTopics.map((topic, index) => {
+								return (
+									<div
+										key={topic.id}
+										className="relative pl-14 sm:pl-16"
 									>
-										<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-											<div>
-												<h2 className="text-base font-semibold text-gray-900 sm:text-lg">
-													{topic.title}
-												</h2>
-												<p className="mt-1 font-mono text-xs text-gray-600">
-													{topic.role}
-												</p>
-											</div>
-											<span className="shrink-0 font-mono text-xs text-gray-500">
-												Topic{" "}
-												{String(index + 1).padStart(
-													2,
-													"0",
-												)}
+										<div className="absolute left-0 top-6 flex h-8 w-14 items-center justify-center rounded-md border border-gray-900/10 bg-background text-primary-500 shadow-sm">
+											<span className="font-mono text-[10px] font-bold tracking-tight">
+												{topic.date}
 											</span>
 										</div>
-										<p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-base">
-											{topic.description}
-										</p>
-										<ul className="mt-4 flex flex-wrap gap-2">
-											{topic.tags.map(tag => (
-												<li
-													key={tag}
-													className="rounded border border-gray-900/15 px-2 py-1 font-mono text-[10px] font-medium text-gray-700"
+										<Reveal
+											delay={index * 80}
+											className="rounded-xl border border-gray-900/20 bg-background p-4 transition-colors hover:border-gray-400/30 sm:p-5"
+										>
+											<div className="relative">
+												<h3 className="pr-12 font-sans text-base font-semibold leading-snug sm:text-lg">
+													{topic.titleHref ? (
+														<Link
+															href={
+																topic.titleHref
+															}
+															target="_blank"
+															rel="noreferrer noopener"
+															className="transition-colors hover:text-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+														>
+															{topic.title}
+														</Link>
+													) : (
+														topic.title
+													)}
+												</h3>
+												<Link
+													href={topic.arrowHref}
+													target="_blank"
+													rel="noreferrer noopener"
+													aria-label={`View ${topic.title} on ${topic.arrowLabel}`}
+													className="group absolute top-0 right-0 flex h-9 w-9 shrink-0 items-center justify-center rounded border border-white/30 text-white transition-colors duration-200 hover:border-green-500 hover:bg-green-500/10 hover:text-green-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
 												>
-													{tag}
-												</li>
-											))}
-										</ul>
-									</Reveal>
-								</div>
-							);
-						})}
+													<ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+												</Link>
+											</div>
+											{topic.event && (
+												<p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+													<span className="inline-flex items-center gap-1.5">
+														<MapPin
+															aria-hidden="true"
+															className="h-3.5 w-3.5 shrink-0 text-red-500"
+														/>
+														<span className="font-mono text-xs uppercase tracking-wide text-gray-500">
+															{
+																topic.event
+																	.location
+															}
+														</span>
+													</span>
+													<span className="inline-flex items-center gap-1.5">
+														<CalendarDays
+															aria-hidden="true"
+															className="h-3.5 w-3.5 shrink-0 text-primary-500"
+														/>
+														<span className="font-mono text-xs uppercase tracking-wide text-gray-500">
+															{topic.event.name}
+														</span>
+													</span>
+												</p>
+											)}
+											<p className="mt-2 text-sm leading-relaxed text-gray-400">
+												{topic.description}
+											</p>
+										</Reveal>
+									</div>
+								);
+							})}
+						</div>
 					</div>
 				</Reveal>
-				<Reveal className="mt-12 overflow-hidden rounded-3xl border border-gray-900/10 bg-gray-900 p-6 text-white md:p-10">
+				<div
+					aria-hidden="true"
+					className="relative left-1/2 mt-10 w-screen -translate-x-1/2 border-t border-white/10"
+				/>
+				<Reveal className="mt-10 overflow-hidden rounded-3xl border border-gray-900/10 bg-gray-900 p-6 text-white md:p-10">
 					<div className="grid items-center gap-7 md:grid-cols-[144px_minmax(0,1fr)_auto] md:gap-8">
 						<div className="relative mx-auto h-36 w-36 rounded-full border border-primary-500/40 p-1 md:mx-0">
 							<div className="relative h-full w-full overflow-hidden rounded-full">
@@ -136,12 +174,8 @@ const TalksTimeline = () => {
 							</div>
 						</div>
 						<div>
-							<p className="font-mono text-xs text-gray-400">
-								<span className="text-primary-500">&gt;</span>{" "}
-								kubectl create invite --speaker=abhaykumarhere
-							</p>
-							<h2 className="mt-3 font-display text-3xl font-normal md:text-4xl">
-								Want me at your event?
+							<h2 className="font-display text-3xl font-normal md:text-4xl">
+								Invite me at your event?
 							</h2>
 							<p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
 								I speak about{" "}
@@ -164,7 +198,7 @@ const TalksTimeline = () => {
 									variant: "default",
 									size: "lg",
 								}),
-								"group justify-self-start bg-primary-500 text-gray-900 hover:bg-primary-500/90 md:justify-self-end",
+								"group justify-self-start bg-primary-500 font-bold text-white hover:bg-primary-500/90 md:justify-self-end",
 							)}
 						>
 							Invite me to speak

@@ -24,24 +24,34 @@ const logos: { name: string; img: StaticImageData; scale: number }[] = [
 
 const OrganizationLogos = () => {
 	return (
-		<ul className="grid grid-cols-2 items-center gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-8 sm:gap-y-8">
-			{logos.map(logo => (
-				<li
-					key={logo.name}
-					className="flex min-h-14 items-center justify-center transition-transform duration-300 hover:scale-105"
-				>
-					<Image
-						src={logo.img}
-						alt={logo.name}
-						sizes="(max-width: 640px) 144px, 160px"
-						className="h-12 w-36 object-contain md:h-14 md:w-40"
-						style={{
-							transform: `scale(${logo.scale})`,
-						}}
-					/>
-				</li>
-			))}
-		</ul>
+		<div className="group mask-fade-x overflow-hidden">
+			<div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
+				{[0, 1].map(copy => (
+					<ul
+						key={copy}
+						aria-hidden={copy === 1}
+						className="flex shrink-0 items-center gap-8 pr-8 motion-reduce:grid motion-reduce:w-full motion-reduce:grid-cols-2 motion-reduce:gap-x-4 motion-reduce:gap-y-6 sm:gap-12 sm:pr-12 sm:motion-reduce:grid-cols-4 sm:motion-reduce:gap-x-8"
+					>
+						{logos.map(logo => (
+							<li
+								key={logo.name}
+								className="flex h-14 w-32 shrink-0 items-center justify-center transition-transform duration-300 hover:scale-105 sm:w-40"
+							>
+								<Image
+									src={logo.img}
+									alt={copy === 0 ? logo.name : ""}
+									sizes="(max-width: 640px) 128px, 160px"
+									className="h-10 w-28 object-contain sm:h-14 sm:w-40"
+									style={{
+										transform: `scale(${logo.scale})`,
+									}}
+								/>
+							</li>
+						))}
+					</ul>
+				))}
+			</div>
+		</div>
 	);
 };
 
