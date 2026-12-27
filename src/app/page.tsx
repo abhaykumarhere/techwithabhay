@@ -159,7 +159,7 @@ export default function Home() {
 			>
 				<ViewContainer>
 					<Reveal>
-						<div className="grid max-w-[1020px] gap-3 sm:grid-cols-2 xl:grid-cols-3">
+						<div className="mx-auto grid max-w-[1020px] gap-3 sm:grid-cols-2 xl:grid-cols-3">
 							{credentials.map(credential => (
 								<Link
 									key={credential.name}
