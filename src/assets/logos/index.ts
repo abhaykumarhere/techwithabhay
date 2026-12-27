@@ -11,6 +11,12 @@ import jenkinsLogo from "./jenkins-logo.svg";
 import kubernetesLogo from "./kubernetes-logo.svg";
 import kubesphereLogo from "./kubesphere-logo.svg";
 import metaLogo from "./meta-logo.svg";
+import awsCommunityBuilderBadge from "./new1.jpeg";
+import cncfAmbassadorBadge from "./new2.jpeg";
+import dockerCaptainBadge from "./new3.jpeg";
+import hashicorpAmbassadorBadge from "./new4.jpeg";
+import grafanaChampionBadge from "./new5.jpeg";
+import githubStarBadge from "./new6.jpeg";
 import prometheusLogo from "./prometheus-logo.svg";
 import riseinLogo from "./risein-logo.svg";
 import tamboLogo from "./tambo-logo.webp";
@@ -21,14 +27,20 @@ import zohoLogo from "./zoho-logo.webp";
 
 export {
 	accomplishLogo,
+	awsCommunityBuilderBadge,
 	awsLogo,
 	cerebrasLogo,
+	cncfAmbassadorBadge,
 	cncfLogo,
 	coderabbitLogo,
 	coralLogo,
+	dockerCaptainBadge,
 	dockerLogo,
 	githubLogo,
+	githubStarBadge,
+	grafanaChampionBadge,
 	grafanaLogo,
+	hashicorpAmbassadorBadge,
 	jenkinsLogo,
 	kubernetesLogo,
 	kubesphereLogo,
