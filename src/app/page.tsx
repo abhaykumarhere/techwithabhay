@@ -19,8 +19,8 @@ import {
 	HeaderImage,
 	HeaderTitle,
 } from "@/components/Header";
-import LogoMarquee from "@/components/LogoMarquee";
 import Newsletter from "@/components/Newsletter";
+import OrganizationLogos from "@/components/OrganizationLogos";
 import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { ViewContainer } from "@/components/ui/view-container";
@@ -237,14 +237,12 @@ export default function Home() {
 					</Reveal>
 					<Reveal
 						delay={120}
-						className="mt-10 md:mt-14 flex flex-col gap-5 md:flex-row md:items-center md:gap-10"
+						className="mt-10 border-y border-gray-900/20 py-8 md:mt-14 md:py-10"
 					>
-						<p className="shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-gray-500 md:max-w-[170px]">
-							Organisations <br /> I’ve worked and collaborated with
+						<p className="mb-6 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500 md:mb-8">
+							Organisations I’ve worked and collaborated with
 						</p>
-						<div className="min-w-0 flex-1">
-							<LogoMarquee />
-						</div>
+						<OrganizationLogos />
 					</Reveal>
 				</ViewContainer>
 			</section>
