@@ -33,8 +33,8 @@ const OrganizationLogos = () => {
 					<Image
 						src={logo.img}
 						alt={logo.name}
-						sizes="(max-width: 640px) 112px, 128px"
-						className="h-10 w-28 object-contain md:h-12 md:w-32"
+						sizes="(max-width: 640px) 144px, 160px"
+						className="h-12 w-36 object-contain md:h-14 md:w-40"
 						style={{
 							transform: `scale(${logo.scale})`,
 						}}

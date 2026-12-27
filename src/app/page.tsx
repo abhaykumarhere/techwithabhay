@@ -237,11 +237,11 @@ export default function Home() {
 					</Reveal>
 					<Reveal
 						delay={120}
-						className="mt-10 border-y border-gray-900/20 py-8 md:mt-14 md:py-10"
+						className="mt-10 md:mt-14"
 					>
-						<p className="mb-6 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500 md:mb-8">
+						<h2 className="mb-6 text-center font-display text-2xl leading-tight font-normal tracking-[-0.01em] text-gray-900 md:mb-8 md:text-3xl">
 							Organisations I’ve worked and collaborated with
-						</p>
+						</h2>
 						<OrganizationLogos />
 					</Reveal>
 				</ViewContainer>
