@@ -34,7 +34,6 @@ const credentials: {
 	organization: string;
 	status: string;
 	image: StaticImageData;
-	imageSize?: "large";
 	cardStyle: string;
 	accentStyle: string;
 	statusStyle: string;
@@ -42,7 +41,7 @@ const credentials: {
 	{
 		name: "AWS Community Builder",
 		organization: "Amazon Web Services",
-		status: "Working toward",
+		status: "Verified Credential",
 		image: awsCommunityBuilderBadge,
 		cardStyle: "border-amber-400/20 bg-amber-950/30",
 		accentStyle: "text-amber-300",
@@ -51,7 +50,7 @@ const credentials: {
 	{
 		name: "CNCF Ambassador",
 		organization: "Cloud Native Computing Foundation",
-		status: "2024–2026 H1",
+		status: "Working toward",
 		image: cncfAmbassadorBadge,
 		cardStyle: "border-blue-400/20 bg-blue-950/40",
 		accentStyle: "text-sky-300",
@@ -60,7 +59,7 @@ const credentials: {
 	{
 		name: "Docker Captain",
 		organization: "Docker",
-		status: "Community recognition",
+		status: "Working toward",
 		image: dockerCaptainBadge,
 		cardStyle: "border-cyan-400/20 bg-cyan-950/30",
 		accentStyle: "text-cyan-300",
@@ -69,7 +68,7 @@ const credentials: {
 	{
 		name: "HashiCorp Ambassador",
 		organization: "HashiCorp, an IBM company",
-		status: "2025",
+		status: "Working toward",
 		image: hashicorpAmbassadorBadge,
 		cardStyle: "border-violet-400/20 bg-violet-950/30",
 		accentStyle: "text-violet-300",
@@ -78,7 +77,7 @@ const credentials: {
 	{
 		name: "Grafana Champion",
 		organization: "Grafana Labs",
-		status: "Champion",
+		status: "Working toward",
 		image: grafanaChampionBadge,
 		cardStyle: "border-orange-400/20 bg-orange-950/30",
 		accentStyle: "text-orange-300",
@@ -87,9 +86,8 @@ const credentials: {
 	{
 		name: "GitHub Star",
 		organization: "GitHub",
-		status: "Recognition",
+		status: "Working toward",
 		image: githubStarBadge,
-		imageSize: "large",
 		cardStyle: "border-gray-900/20 bg-gray-900/40",
 		accentStyle: "text-gray-200",
 		statusStyle: "text-gray-400",
@@ -170,59 +168,62 @@ export default function Home() {
 					<Reveal>
 						<div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
 							{credentials.map(credential => (
-								<article
+								<Link
 									key={credential.name}
-									className={cn(
-										"group flex min-h-24 items-center gap-3 rounded-xl border p-3 transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg md:gap-4 md:p-4",
-										credential.cardStyle,
-									)}
+									href="https://www.credly.com/users/abhaykumarhere"
+									target="_blank"
+									rel="noreferrer noopener"
+									className="block rounded-xl transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500"
 								>
-									<div
+									<article
 										className={cn(
-											"relative shrink-0 overflow-hidden rounded-lg bg-white",
-											credential.imageSize === "large"
-												? "h-20 w-20 md:h-24 md:w-24"
-												: "h-16 w-16 md:h-[72px] md:w-[72px]",
+											"flex min-h-20 items-center gap-3 rounded-xl border p-3 md:gap-4",
+											credential.cardStyle,
 										)}
 									>
-										<Image
-											src={credential.image}
-											alt=""
-											fill
-											sizes={
-												credential.imageSize === "large"
-													? "96px"
-													: "72px"
-											}
-											className={
-												credential.imageSize === "large"
-													? "scale-110 object-contain"
-													: "object-contain p-1"
-											}
-										/>
-									</div>
-									<div className="min-w-0">
-										<h3
+										<div
 											className={cn(
-												"font-display text-base leading-snug font-medium md:text-lg",
-												credential.accentStyle,
+												"relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-white md:h-16 md:w-16",
+												credential.name === "GitHub Star" &&
+													"ring-1 ring-gray-900/10",
 											)}
 										>
-											{credential.name}
-										</h3>
-										<p className="text-xs text-gray-400">
-											{credential.organization}
-										</p>
-										<p
-											className={cn(
-												"mt-1 font-mono text-[9px] uppercase tracking-[0.14em]",
-												credential.statusStyle,
-											)}
-										>
-											{credential.status}
-										</p>
-									</div>
-								</article>
+											<Image
+												src={credential.image}
+												alt=""
+												fill
+												sizes="64px"
+												className={
+													credential.name ===
+													"GitHub Star"
+														? "scale-105 object-contain"
+														: "object-contain p-1"
+												}
+											/>
+										</div>
+										<div className="min-w-0">
+											<h3
+												className={cn(
+													"font-display text-base leading-snug font-medium md:text-lg",
+													credential.accentStyle,
+												)}
+											>
+												{credential.name}
+											</h3>
+											<p className="text-xs text-gray-400">
+												{credential.organization}
+											</p>
+											<p
+												className={cn(
+													"mt-1 font-mono text-[9px] uppercase tracking-[0.14em]",
+													credential.statusStyle,
+												)}
+											>
+												{credential.status}
+											</p>
+										</div>
+									</article>
+								</Link>
 							))}
 						</div>
 					</Reveal>
