@@ -7,11 +7,11 @@ const Newsletter = ({ className, ...props }: NewsletterProps) => {
 	return (
 		<section
 			id="newsletter"
-			className={cn(className, "pb-20 md:pb-28")}
+			className={cn(className, "pb-10 md:pb-12")}
 			{...props}
 		>
-			<ViewContainer>
-				<Reveal className="relative isolate overflow-hidden rounded-3xl border border-gray-900/15 bg-gray-900 p-6 md:p-12 lg:p-14">
+			<ViewContainer className="lg:px-12">
+				<Reveal className="relative isolate mx-auto w-full max-w-[1160px] overflow-hidden rounded-xl border border-gray-900/15 bg-gray-900 p-6 md:px-12 md:py-10 lg:px-14 lg:py-12">
 					<div
 						aria-hidden
 						className="pattern-dots absolute bottom-0 left-0 -z-10 h-40 w-1/2 text-gray-900/[0.16] [mask-image:radial-gradient(ellipse_at_bottom_left,black,transparent_70%)]"
@@ -30,6 +30,7 @@ const Newsletter = ({ className, ...props }: NewsletterProps) => {
 							<iframe
 								src="https://abhaykumarhere.substack.com/embed"
 								width="100%"
+								height="320"
 								style={{ background: "white" }}
 								frameBorder="0"
 								scrolling="no"

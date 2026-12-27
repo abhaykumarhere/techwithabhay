@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "sonner";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-// import { ThemeProvider } from '@/components/theme-provider';
 import { cn } from "@/lib/utils";
 
 const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -31,12 +30,6 @@ export const metadata: Metadata = {
 			"Abhay Kumar is a Cloud & DevOps Engineer and Open Source contributor at CNCF.",
 		url: "https://abhaykumarhere.com",
 		siteName: "Abhay Kumar",
-		images: {
-			url: "/opengraph-image.png",
-			width: 1920,
-			height: 960,
-			alt: "Driving Innovation, Educating Minds, and Strengthening Developer Relations",
-		},
 	},
 };
 
@@ -55,23 +48,12 @@ export default function RootLayout({
 					fontMono.variable,
 				)}
 			>
-				{
-					//<ThemeProvider               Keep it here for future use
-					// attribute="class"
-					// defaultTheme="light"
-					// enableSystem
-					// disableTransitionOnChange
-					//>
-				}
 				<noscript>
 					<style>{".reveal{opacity:1;transform:none}"}</style>
 				</noscript>
 				<Navbar />
 				{children}
 				<Footer />
-				{
-					//</ThemeProvider>
-				}
 				<Toaster richColors />
 				<Analytics />
 			</body>

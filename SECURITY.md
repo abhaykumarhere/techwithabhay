@@ -2,7 +2,6 @@
 
 ## Reporting a Vulnerability
 
-In case you find any security vulnerability then do not raise an issue. Kindly report it to the maintainers below
+If you find a security vulnerability, please do not open a public issue. Report it to the maintainer:
 
-- [Adarsh Dubey](mailto:kunal@wemakedevs.org)
-- [Kunal Kushwaha](mailto:kunal@wemakedevs.org)
+- [Abhay Kumar](mailto:abhaykumarhub@gmail.com)

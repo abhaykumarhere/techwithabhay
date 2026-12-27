@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { header } from "@/assets";
@@ -89,38 +89,43 @@ export default function Home() {
 		<main>
 			<Header>
 				<HeaderContent className="lg:translate-x-8">
-					<HeaderEyebrow>
-						Cloud & DevOps Engineer / Open Source @ CNCF
-					</HeaderEyebrow>
+					<HeaderEyebrow>Cloud & DevOps Engineer</HeaderEyebrow>
 					<HeaderTitle>
 						Cloud Native, AI Infrastructure &amp; Developer
 						Relations.
 					</HeaderTitle>
-					<HeaderDescription>
-						I work across Cloud, DevOps, and Cloud Native
-						technologies, with hands-on experience in building cloud
+					<HeaderDescription className="text-gray-400">
+						I work across{" "}
+						<span className="font-medium text-gray-900">
+							Cloud, DevOps, and Cloud Native technologies
+						</span>
+						, with hands-on experience in building cloud
 						infrastructure, automating application delivery, and
-						deploying containerized workloads.
-						My work extends into AI Infrastructure and LLMOps,
-						including model serving, GPU-based inference,
+						deploying containerized workloads. My work extends into{" "}
+						<span className="font-medium text-gray-900">
+							AI Infrastructure and LLMOps
+						</span>
+						, including model serving and GPU-based inference,
 						autoscaling, and intelligent operational automation. I
 						focus on solving infrastructure challenges,
-						understanding system behaviour, and building scalable,
-						reliable, secure, and maintainable systems.
+						understanding system behaviour, and building{" "}
+						<span className="font-medium text-gray-900">
+							scalable, reliable, secure, and maintainable systems
+						</span>
+						.
 					</HeaderDescription>
 					<HeaderCta>
 						<Link
 							href="/blog"
 							className={cn(
 								buttonVariants({
-									variant: "outline",
+									variant: "default",
 									size: "lg",
 								}),
-								"group",
+								"h-[42px] w-[175px] rounded border border-[#5e2b0e] bg-[#21130a] px-4 font-sans text-xs font-bold uppercase tracking-[0.1em] text-white hover:bg-[#2a170b]",
 							)}
 						>
-							Read my blog
-							<ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+							Read the blog
 						</Link>
 						<Link
 							href={COLLAB_URL}
@@ -128,19 +133,22 @@ export default function Home() {
 							rel="noreferrer noopener"
 							className={cn(
 								buttonVariants({
-									variant: "default",
+									variant: "outline",
 									size: "lg",
 								}),
-								"group",
+								"group h-[42px] w-[175px] rounded border-[#3b3b42] bg-[#0a0a0c] px-4 font-sans text-xs font-bold uppercase tracking-[0.1em] text-white hover:border-[#55555e] hover:bg-[#151518]",
 							)}
 						>
 							Work with me
-							<ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+							<ArrowUpRight
+								aria-hidden="true"
+								className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+							/>
 						</Link>
 					</HeaderCta>
 				</HeaderContent>
 				<HeaderImage src={header} alt="Abhay Kumar">
-					<span className="block font-display text-xl font-medium leading-none text-gray-900">
+					<span className="block font-sans text-xl font-bold leading-none text-gray-900">
 						Abhay Kumar
 					</span>
 					<span className="mt-2 block font-mono text-[9px] uppercase tracking-[0.14em] text-gray-500">
@@ -150,7 +158,7 @@ export default function Home() {
 			</Header>
 			<section
 				aria-label="Credentials and organizations"
-				className="pt-8 pb-14 md:pt-10 md:pb-20"
+				className="pt-8 pb-14 md:pt-10 md:pb-20 lg:pt-7"
 			>
 				<ViewContainer>
 					<Reveal>
@@ -172,7 +180,8 @@ export default function Home() {
 										<div
 											className={cn(
 												"relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-white md:h-16 md:w-16",
-												credential.name === "GitHub Star" &&
+												credential.name ===
+													"GitHub Star" &&
 													"ring-1 ring-gray-900/10",
 											)}
 										>
@@ -192,7 +201,7 @@ export default function Home() {
 										<div className="min-w-0">
 											<h3
 												className={cn(
-													"font-display text-base leading-snug font-medium md:text-lg",
+													"font-sans text-[13px] leading-snug font-semibold md:text-[15px]",
 													credential.accentStyle,
 												)}
 											>
@@ -203,11 +212,11 @@ export default function Home() {
 											</p>
 											<p
 												className={cn(
-													"mt-1 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white transition-colors duration-200",
+													"mt-1 inline-flex items-center gap-1 font-mono uppercase tracking-[0.14em] text-white transition-colors duration-200",
 													credential.status ===
 														"Verified Credential"
-														? "group-hover:text-green-400 group-focus-visible:text-green-400"
-														: "group-hover:text-orange-400 group-focus-visible:text-orange-400",
+														? "text-[10px] group-hover:text-green-400 group-focus-visible:text-green-400"
+														: "text-[11px] group-hover:text-orange-400 group-focus-visible:text-orange-400",
 												)}
 											>
 												{credential.status}
@@ -230,10 +239,7 @@ export default function Home() {
 							))}
 						</div>
 					</Reveal>
-					<Reveal
-						delay={120}
-						className="mt-10 md:mt-14"
-					>
+					<Reveal delay={120} className="mt-10 md:mt-14">
 						<h2 className="mb-6 text-center font-mono text-[11px] leading-tight font-normal tracking-[0.16em] text-gray-500 uppercase md:mb-8">
 							ORGANISATIONS I’VE WORKED AND COLLABORATED WITH
 						</h2>

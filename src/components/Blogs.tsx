@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -96,10 +96,10 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 	return (
 		<section
 			id="blogs"
-			className={cn(className, "py-8 md:py-12")}
+			className={cn(className, "pt-8 pb-8 md:pt-12 md:pb-8")}
 			{...props}
 		>
-			<ViewContainer>
+			<ViewContainer className="lg:px-12">
 				<Reveal>
 					<div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
 						<div>
@@ -108,7 +108,7 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 							</h2>
 							<p className="mt-3 max-w-2xl text-base leading-relaxed text-gray-500">
 								Articles and insights on cloud native, DevOps,
-								open source, and AI infrastructure.
+								and AI infrastructure.
 							</p>
 						</div>
 						{pathname === "/blog" ? (
@@ -116,18 +116,24 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 								href={READ_MORE_BLOG_URL}
 								target="_blank"
 								rel="noreferrer noopener"
-								className="group inline-flex h-9 items-center gap-2 self-start rounded border border-gray-900/20 px-3 font-mono text-xs uppercase tracking-wide text-gray-600 transition-colors duration-200 hover:border-green-500 hover:bg-green-500/10 focus-visible:border-green-500 focus-visible:bg-green-500/10 focus-visible:outline-none"
+								className="group inline-flex h-9 w-[155px] items-center justify-center gap-1.5 self-start rounded border border-white/50 bg-[#0a0a0c] px-3 font-sans text-[11px] font-normal uppercase tracking-[0.08em] text-white transition-colors hover:border-white/70 hover:bg-[#151518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
 							>
 								View all posts
-								<ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+								<ArrowUpRight
+									aria-hidden="true"
+									className="h-3.5 w-3.5 text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-green-400 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-green-400"
+								/>
 							</Link>
 						) : (
 							<Link
 								href="/blog"
-								className="inline-flex h-9 items-center gap-2 self-start rounded border border-gray-900/20 px-3 font-mono text-xs uppercase tracking-wide text-gray-600 transition-colors hover:border-primary-500 hover:text-gray-900"
+								className="group inline-flex h-9 w-[155px] items-center justify-center gap-1.5 self-start rounded border border-white/50 bg-[#0a0a0c] px-3 font-sans text-[11px] font-normal uppercase tracking-[0.08em] text-white transition-colors hover:border-white/70 hover:bg-[#151518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
 							>
 								View all posts
-								<ArrowRight className="h-3.5 w-3.5" />
+								<ArrowUpRight
+									aria-hidden="true"
+									className="h-3.5 w-3.5 text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-green-400 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-green-400"
+								/>
 							</Link>
 						)}
 					</div>
@@ -156,7 +162,7 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 											setActiveCategory(category)
 										}
 										className={cn(
-											"inline-flex h-9 items-center gap-1.5 rounded-full border px-3 font-mono text-xs uppercase tracking-wide text-gray-900 transition-colors duration-200 focus-visible:outline-none",
+											"inline-flex h-9 items-center gap-1.5 rounded border px-3 font-mono text-xs uppercase tracking-wide text-gray-900 transition-colors duration-200 focus-visible:outline-none",
 											isActive
 												? "border-primary-500 bg-primary-500/10"
 												: "border-gray-900/30 hover:border-green-500 hover:bg-green-500/10 focus-visible:border-green-500 focus-visible:bg-green-500/10",
@@ -182,14 +188,14 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 									}
 									placeholder="Search blog posts"
 									aria-label="Search blog posts"
-									className="h-9 w-full rounded-full border border-gray-900/30 bg-background/70 pl-9 pr-3 font-mono text-xs text-gray-900 outline-none transition-colors duration-200 placeholder:text-gray-500 hover:bg-gray-900/5 focus-visible:border-gray-900/50"
+									className="h-9 w-full rounded border border-gray-900/30 bg-background/70 pl-9 pr-3 font-mono text-xs text-gray-900 outline-none transition-colors duration-200 placeholder:text-gray-500 hover:bg-gray-900/5 focus-visible:border-gray-900/50"
 								/>
 							</label>
 						</div>
 					</div>
 
 					{filteredPosts.length > 0 ? (
-						<div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						<div className="mx-auto mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:-ml-8 lg:mr-0 lg:w-[calc(100%_+_64px)] lg:gap-8 lg:max-w-[1064px] xl:ml-auto xl:mr-auto xl:w-full">
 							{filteredPosts.map((post, index) => (
 								<Link
 									key={post.url}
@@ -210,7 +216,7 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 											}
 										/>
 									</div>
-									<div className="flex flex-1 flex-col p-4 sm:p-5">
+									<div className="flex flex-1 flex-col p-3 sm:p-4">
 										<div className="flex items-center justify-between gap-2 border-b border-gray-900/15 pb-3">
 											<span className="border border-gray-900/15 px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-gray-500">
 												{post.category}
@@ -228,7 +234,7 @@ const Blogs = ({ className, ...props }: GeneralComponent) => {
 										<p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-500">
 											{post.description}
 										</p>
-										<div className="mt-auto flex items-center justify-between border-t border-gray-900/15 pt-3 text-xs">
+										<div className="mt-auto flex items-center justify-between pt-3 text-xs">
 											<span className="flex items-center gap-2">
 												<Image
 													src={header}

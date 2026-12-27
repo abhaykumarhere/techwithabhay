@@ -50,7 +50,7 @@ const talkTopics = [
 const TalksTimeline = () => {
 	return (
 		<section className="py-8 md:py-12">
-			<ViewContainer>
+			<ViewContainer className="lg:px-12">
 				<Reveal>
 					<div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
 						<div>
@@ -59,33 +59,47 @@ const TalksTimeline = () => {
 							</h1>
 							<p className="mt-3 max-w-2xl text-base leading-relaxed text-gray-500">
 								Topics I speak about across cloud native,
-								DevOps, open source, and infrastructure.
+								DevOps, and infrastructure.
 							</p>
 						</div>
 						<Link
 							href={SESSIONIZE_URL}
 							target="_blank"
 							rel="noreferrer noopener"
-							className="group inline-flex h-9 items-center gap-2 self-start rounded border border-gray-900/20 px-3 font-mono text-xs uppercase tracking-wide text-gray-600 transition-colors duration-200 hover:border-green-500 hover:bg-green-500/10 focus-visible:border-green-500 focus-visible:bg-green-500/10 focus-visible:outline-none"
+							className="group inline-flex h-9 w-[155px] items-center justify-center gap-1.5 self-start rounded border border-white/50 bg-[#0a0a0c] px-3 font-sans text-[11px] font-normal uppercase tracking-[0.08em] text-white transition-colors hover:border-white/70 hover:bg-[#151518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
 						>
 							View all talks
-							<ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+							<ArrowUpRight
+								aria-hidden="true"
+								className="h-3.5 w-3.5 text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-green-400 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:text-green-400"
+							/>
 						</Link>
 					</div>
 
 					<div className="mt-8">
-						<div className="relative space-y-3">
-							<div
-								aria-hidden="true"
-								className="absolute bottom-8 left-5 top-8 w-px bg-primary-500/30"
-							/>
+						<div className="relative space-y-7 lg:mx-3">
 							{talkTopics.map((topic, index) => {
+								const isFirst = index === 0;
+								const isLast = index === talkTopics.length - 1;
+
 								return (
 									<div
 										key={topic.id}
 										className="relative pl-14 sm:pl-16"
 									>
-										<div className="absolute left-0 top-6 flex h-8 w-14 items-center justify-center rounded-md border border-gray-900/10 bg-background text-primary-500 shadow-sm">
+										{!isFirst && (
+											<div
+												aria-hidden="true"
+												className="absolute bottom-1/2 left-5 top-0 w-px bg-white/25"
+											/>
+										)}
+										{!isLast && (
+											<div
+												aria-hidden="true"
+												className="absolute -bottom-7 left-5 top-1/2 w-px bg-white/25"
+											/>
+										)}
+										<div className="absolute left-0 top-1/2 flex h-8 w-14 -translate-y-1/2 items-center justify-center rounded-xl border border-white/40 bg-[#0a0a0c] text-white shadow-sm">
 											<span className="font-mono text-[10px] font-bold tracking-tight">
 												{topic.date}
 											</span>
@@ -95,7 +109,7 @@ const TalksTimeline = () => {
 											className="rounded-xl border border-gray-900/20 bg-background p-4 transition-colors hover:border-gray-400/30 sm:p-5"
 										>
 											<div className="relative">
-												<h3 className="pr-12 font-sans text-base font-semibold leading-snug sm:text-lg">
+												<h3 className="pr-12 font-sans text-base font-normal leading-snug">
 													{topic.titleHref ? (
 														<Link
 															href={
@@ -103,7 +117,7 @@ const TalksTimeline = () => {
 															}
 															target="_blank"
 															rel="noreferrer noopener"
-															className="transition-colors hover:text-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+															className="text-[#ff6b00] decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-[#ff6b00] hover:underline hover:decoration-[#ff6b00] focus-visible:text-[#ff6b00] focus-visible:underline focus-visible:decoration-[#ff6b00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
 														>
 															{topic.title}
 														</Link>
@@ -156,11 +170,13 @@ const TalksTimeline = () => {
 						</div>
 					</div>
 				</Reveal>
-				<div
-					aria-hidden="true"
-					className="relative left-1/2 mt-10 w-screen -translate-x-1/2 border-t border-white/10"
-				/>
-				<Reveal className="mt-10 overflow-hidden rounded-3xl border border-gray-900/10 bg-gray-900 p-6 text-white md:p-10">
+			</ViewContainer>
+			<div
+				aria-hidden="true"
+				className="mt-10 w-full border-t border-white/10"
+			/>
+			<ViewContainer className="lg:px-12">
+				<Reveal className="mt-10 overflow-hidden rounded-xl border border-gray-900/10 bg-gray-900 p-6 text-white md:p-10">
 					<div className="grid items-center gap-7 md:grid-cols-[144px_minmax(0,1fr)_auto] md:gap-8">
 						<div className="relative mx-auto h-36 w-36 rounded-full border border-primary-500/40 p-1 md:mx-0">
 							<div className="relative h-full w-full overflow-hidden rounded-full">

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { logoTypeLight } from "@/assets";
-import { FOOTER_LINKS } from "@/constants";
+import { CONTACT_EMAIL, FOOTER_LINKS } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { FooterProps } from "@/types";
 import { ViewContainer } from "./ui/view-container";
@@ -155,11 +155,11 @@ const Footer = ({ className, ...props }: FooterProps) => {
 					<div className="">
 						<Image
 							src={logoTypeLight}
-							alt="Kunal Kushwaha"
+							alt="Abhay Kumar"
 							className="w-40 md:w-48 lg:w-52"
 						/>
 						<Link
-							href="mailto:abhaykumarhub@gmail.com"
+							href={`mailto:${CONTACT_EMAIL}`}
 							className="mt-4 flex w-fit items-center gap-2 text-gray-400 transition-colors duration-300 hover:text-white"
 						>
 							<svg
@@ -181,7 +181,7 @@ const Footer = ({ className, ...props }: FooterProps) => {
 								/>
 								<path d="m3 7 9 6 9-6" />
 							</svg>
-							abhaykumarhub@gmail.com
+							{CONTACT_EMAIL}
 						</Link>
 					</div>
 					<div className="grid gap-5 grid-cols-2 md:grid-cols-3 w-full md:w-[70%] lg:w-[60%]">

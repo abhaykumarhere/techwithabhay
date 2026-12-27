@@ -28,8 +28,7 @@ const Talks = ({ className, ...props }: GeneralComponent) => {
 							</h2>
 							<p className="mt-4 text-lg leading-relaxed text-gray-600 md:mt-5">
 								Explore my speaker profile and talks on cloud
-								native, DevOps, open source, and AI
-								infrastructure.
+								native, DevOps, and AI infrastructure.
 							</p>
 							<div className="mt-8 flex flex-col gap-3 sm:flex-row">
 								<Link

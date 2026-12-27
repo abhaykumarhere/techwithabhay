@@ -16,7 +16,7 @@ const Header = ({ className, children, ...props }: HeaderProps) => {
 		<header
 			className={cn(
 				className,
-				"pt-8 pb-12 md:pt-14 md:pb-16 lg:pt-12 lg:pb-10",
+				"pt-8 pb-12 md:pt-14 md:pb-16 lg:pt-6 lg:pb-7",
 			)}
 			{...props}
 		>
@@ -101,7 +101,7 @@ const HeaderCta = ({ className, children, ...props }: HeaderCtaProps) => {
 		<div
 			className={cn(
 				className,
-				"flex gap-3 flex-col-reverse sm:flex-row mt-8 md:mt-10 animate-fade-up [animation-delay:240ms]",
+				"mt-8 flex flex-col gap-3 animate-fade-up [animation-delay:240ms] sm:flex-row md:mt-10",
 			)}
 			{...props}
 		>
@@ -131,12 +131,12 @@ const HeaderImage = ({
 			/>
 			<div
 				aria-hidden="true"
-				className="relative z-10 mx-auto -mb-px h-4 w-10 rounded-t-md border border-b-0 border-gray-900/30 bg-background"
+				className="relative z-10 mx-auto -mb-px h-4 w-10 rounded-t-md border border-b-0 border-gray-900/30 bg-[#0d0f14]"
 			/>
-			<div className="profile-badge overflow-hidden rounded-xl border border-gray-900/20 bg-background shadow-xl">
-				<div className="flex h-10 items-center justify-between gap-2 border-b border-gray-900/15 px-3">
-					<span className="font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-gray-900">
-						techwithabhay
+			<div className="profile-badge overflow-hidden rounded-xl border border-gray-900/20 bg-[#0d0f14] shadow-xl">
+				<div className="flex h-12 items-center justify-between gap-2 border-b border-gray-900/15 px-3">
+					<span className="font-mono text-[10px] font-medium tracking-[0.14em] text-gray-900">
+						@abhaykumarhere
 					</span>
 					<Code2
 						aria-hidden="true"

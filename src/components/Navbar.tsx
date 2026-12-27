@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { logoType } from "@/assets";
+import { logoTypeLight } from "@/assets";
 import { NAV_LINKS } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { NavbarProps } from "@/types";
@@ -86,10 +86,25 @@ const Navbar = ({ className, ...props }: NavbarProps) => {
 			{...props}
 		>
 			<ViewContainer className="flex h-16 items-center justify-between">
-				<Link href="/" onClick={() => setIsOpen(false)}>
+				<Link
+					href="/"
+					onClick={() => setIsOpen(false)}
+					className="flex items-center gap-3"
+				>
 					<Image
-						src={logoType}
-						alt="Kunal Kushwaha"
+						src="/favicon.ico"
+						alt="Abhay Kumar"
+						width={28}
+						height={28}
+						unoptimized
+						className="h-7 w-7 shrink-0 -translate-y-0.5"
+						priority
+					/>
+					<Image
+						src={logoTypeLight}
+						alt=""
+						width={308}
+						height={54}
 						className="w-36 shrink-0 md:w-40"
 						priority
 					/>
@@ -134,7 +149,7 @@ const Navbar = ({ className, ...props }: NavbarProps) => {
 									pathname === action.url ? "page" : undefined
 								}
 								className={cn(
-									"group flex h-9 items-center justify-center gap-2 rounded-full border px-3 text-xs font-medium text-gray-900 transition-colors duration-200 focus-visible:outline-none",
+									"group flex h-9 items-center justify-center gap-2 rounded border px-3 text-xs font-medium text-gray-900 transition-colors duration-200 focus-visible:outline-none",
 									pathname === action.url
 										? "border-primary-500 bg-primary-500/10"
 										: "border-gray-900/30 hover:border-green-500 hover:bg-green-500/10 focus-visible:border-green-500 focus-visible:bg-green-500/10",
@@ -297,7 +312,7 @@ const Navbar = ({ className, ...props }: NavbarProps) => {
 								<Link
 									href={action.url}
 									className={cn(
-										"group my-2 flex h-9 items-center justify-between rounded-full border px-3 text-sm font-medium text-gray-900 transition-colors duration-200 focus-visible:outline-none",
+										"group my-2 flex h-9 items-center justify-between rounded border px-3 text-sm font-medium text-gray-900 transition-colors duration-200 focus-visible:outline-none",
 										pathname === action.url
 											? "border-primary-500 bg-primary-500/10"
 											: "border-gray-900/30 hover:border-green-500 hover:bg-green-500/10 focus-visible:border-green-500 focus-visible:bg-green-500/10",
